@@ -6,20 +6,20 @@ import pandas as pd
 st.title("Project Menagment App")
 
 st.header("Add a Developer")
-dev_name = st.text_input("Developer Name")
+dev_name = st.text_input("Developer Name",key=1)
 dev_experience = st.number_input("Experience(Year)",min_value=0, max_value=50, value=0)
 
 if st.button("Create Developer"):
     dev_data = {"name":dev_name,"experience":dev_experience}
 
-    response = requests.post("http://localhost:8501/developers/", json=dev_data)
-    st.json(response.json)
+    response = requests.post("http://127.0.0.1:8000/developers/", json=dev_data)
+    st.json(response.json())
 
 st.header("Add a Project")
 proj_title = st.text_input("Project Title")
 proj_description= st.text_area("Project Description")
 proj_langs = st.text_input("Languages used (Comma Seperated")
-lead_dev_name = st.text_input("Lead Developer Name")
+lead_dev_name = st.text_input("Lead Developer Name",key=2)
 lead_dev_exp = st.number_input("Lead Developer Experience (Years)",min_value=0, max_value=50, value=0)
 
 if st.button("Create Project"):
@@ -30,9 +30,9 @@ if st.button("Create Project"):
         "languages":proj_langs,
         "lead_developer": lead_dev_data
     }
-    response = requests.post("http://localhost:8501/projects/", json=dev_data)
+    response = requests.post("http://localhost:8501/Projects/", json=lead_dev_data)
 
-    st.json(response.json)
+    st.json(response.json())
 
 st.header("Project Dashboard")
 
