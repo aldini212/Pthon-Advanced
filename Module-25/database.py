@@ -1,13 +1,9 @@
 import sqlite3
 
 from fastapi import FastAPI
-from scipy.optimize import direct
-from websockets import connect
 from models import Movie,MovieBase
 from typing import Any,List
 import uvicorn
-
-from projekt.main import response
 
 app=FastAPI()
 
