@@ -5,6 +5,7 @@ from scipy.optimize import direct
 from websockets import connect
 from models import Movie,MovieBase
 from typing import Any,List
+import uvicorn
 
 from projekt.main import response
 
@@ -110,14 +111,15 @@ def delete_movie(movie_id:int)->str:
 
 def main():
     # create_table()
-    movie1=MovieBase(title='Odyssey',director='XYZ', genre='Fantasy', year_of_release=2026)
+    #movie1=MovieBase(title='Odyssey',director='XYZ', genre='Fantasy', year_of_release=2026)
     # print(create_movie(movie1))
-    movies=read_movies()
+    #movies=read_movies()
 
-    for movie in movies:
-        print(f"{movie.title} - {movie.year_of_release} directed by {movie.director} with genre {movie.genre}")
-    print(read_movie(movie_id=2))
+    #for movie in movies:
+    #print(f"{movie.title} - {movie.year_of_release} directed by {movie.director} with genre {movie.genre}")
+    #print(read_movie(movie_id=2))
     #print(create_movie(movie1))
+    uvicorn.run("database:app",host='127.0.0.1',port=8000,reload=True)
 
 
 if __name__=="__main__":
